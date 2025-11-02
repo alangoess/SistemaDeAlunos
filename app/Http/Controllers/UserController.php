@@ -53,8 +53,6 @@ class UserController extends Controller
             "escola_id" => $request->escola_id,
             "turma_id" => $request->turma_id,
         ]);
-
-        return response()->json("Cadastrado");
         return redirect()->route('users.index');
         return response()->json($user);
 
