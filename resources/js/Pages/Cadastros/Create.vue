@@ -1,6 +1,7 @@
 <script setup>
 import { router, useForm } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
+import Navbar from '../components/Navbar.vue';
 
 const form = useForm({
  name: '',
@@ -16,6 +17,7 @@ function submit() {
 </script>
 
 <template>
+<Navbar/>
 <form @submit.prevent="submit">
   <div class="mb-3">
     <label for="exampleInputEmail1" class="form-label">Nome</label>

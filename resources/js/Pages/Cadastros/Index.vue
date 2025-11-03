@@ -3,7 +3,6 @@ import { defineProps } from 'vue';
 import 'bootstrap/dist/css/bootstrap.min.css'
 import Navbar from '../components/Navbar.vue';
 import { Link } from '@inertiajs/vue3';
-import { router } from '@inertiajs/vue3';
 
 
 const props = defineProps([
@@ -29,7 +28,7 @@ const props = defineProps([
   <tbody>
     <tr v-for="user in users">
       <th scope="row">1</th>
-      <td>{{ user.name }}</td>
+      <td><Link :href="`/user/${user.id}`">{{ user.name }}</Link></td>
       <td>{{ user.email }}</td>
       <td>{{ user.escola.nome }}</td>
       <td>{{ user.turma.turma }}</td>

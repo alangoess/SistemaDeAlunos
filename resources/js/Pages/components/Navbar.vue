@@ -16,13 +16,13 @@ import { Link } from '@inertiajs/vue3';
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
+          <Link :href="`/user/`" class="nav-link">Inicio</Link>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#">Features</a>
         </li>
         <li class="nav-item">
-          <Link class="nav-link">Cadastrar</Link>
+
         </li>
       </ul>
     </div>

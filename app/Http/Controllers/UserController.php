@@ -63,16 +63,25 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
+        $user = User::with([
+            'escola',
+            'turma'
+        ])->find($user->id);
+        return Inertia::render('Cadastros/Show', [
+            'user' => $user
+        ]);
         return response()->json($user);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    // public function edit(User $user)
-    // {
-    //     //
-    // }
+    public function edit(User $user)
+    {
+         return Inertia::render('Cadastros/Edit', [
+            'user' => $user
+        ]);
+    }
 
     /**
      * Update the specified resource in storage.
@@ -91,7 +100,6 @@ class UserController extends Controller
             "password" => $request->password,
         ]);
 
-         return response()->json("Atualizado");
          return redirect()->route('users.index');
     }
 
@@ -101,7 +109,6 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         $user->delete();
-        return response()->json("Deletado");
         return redirect()->route('users.index');
     }
 }
